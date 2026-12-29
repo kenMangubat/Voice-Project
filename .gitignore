@@ -1,0 +1,49 @@
+# Clarity — Git Ignore Rules
+# Protects your voice recordings, personal models, local caches, and portable toolchains.
+
+# Personal recordings, SQLite DB, voice bank, and Colab export bundles (NEVER commit)
+user-data/
+
+# Downloaded pretrained models and DPAPI-encrypted user voice models
+models/
+
+# Public datasets downloaded locally
+datasets/public/
+
+# Portable SDKs, Python/uv toolchains, and installers kept inside project root
+tools/dotnet/
+tools/python/
+tools/uv-tools/
+tools/installers/
+
+# Local caches and temp files
+.cache/
+.tmp/
+
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+*.cache
+TestResults/
+*.trx
+*.coverage
+
+# Audio files & binaries accidentally placed outside expected folders
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.onnx
+*.bin
+*.pth
+*.pt
+*.gguf
+*.zip
+*.tar.gz
+
+# OS / Editor noise
+Thumbs.db
+desktop.ini
+.vs/
