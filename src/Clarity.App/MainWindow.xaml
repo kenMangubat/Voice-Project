@@ -1,0 +1,100 @@
+﻿<Window x:Class="Clarity.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Clarity" Style="{StaticResource ClarityWindow}"
+        Width="490" Height="390" MinWidth="384" MinHeight="260" WindowStartupLocation="CenterScreen">
+    <Window.CommandBindings>
+        <CommandBinding Command="Properties" Executed="OpenSettings"/>
+    </Window.CommandBindings>
+    <Window.Resources>
+        <Style x:Key="MicButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="MinHeight" Value="54"/>
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style x:Key="StartButton" TargetType="Button" BasedOn="{StaticResource MicButton}">
+            <Setter Property="Foreground" Value="#0A3020"/>
+        </Style>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  VerticalContentAlignment="Center">
+        <StackPanel Margin="20,14" MaxWidth="620" VerticalAlignment="Center">
+            <Grid HorizontalAlignment="Center" Margin="0,6,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Ellipse Width="19" Height="19" Fill="{Binding StatusBannerBrush}" Margin="0,0,14,0"/>
+                <TextBlock Grid.Column="1" Text="{Binding StatusBannerText}"
+                           AutomationProperties.LiveSetting="Polite">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                            <Setter Property="FontSize" Value="34"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasStatusMessage}" Value="True">
+                                    <Setter Property="FontSize" Value="18"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+            <Grid HorizontalAlignment="Center" Margin="4,0,4,28">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="&#xE720;" Style="{StaticResource Icon}" FontSize="23" Margin="0,0,10,0"/>
+                <TextBlock Grid.Column="1" Text="{Binding MicrophoneName}" FontSize="17" TextAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+            <ProgressBar Value="{Binding InputMeterPercent, Mode=OneWay}" Height="22" Margin="10,0"
+                         AutomationProperties.Name="Mic level" Foreground="#59F08A" Background="#4E5C6D">
+                <ProgressBar.Template>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid x:Name="PART_Track" Background="{TemplateBinding Background}">
+                            <Grid.OpacityMask>
+                                <DrawingBrush Viewport="0,0,0.03125,1" TileMode="Tile" Stretch="Fill"
+                                              ViewboxUnits="Absolute" Viewbox="0,0,14,22">
+                                    <DrawingBrush.Drawing>
+                                        <GeometryDrawing Brush="White">
+                                            <GeometryDrawing.Geometry>
+                                                <RectangleGeometry Rect="2,0,9,22" RadiusX="4" RadiusY="4"/>
+                                            </GeometryDrawing.Geometry>
+                                        </GeometryDrawing>
+                                    </DrawingBrush.Drawing>
+                                </DrawingBrush>
+                            </Grid.OpacityMask>
+                            <Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="{TemplateBinding Foreground}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </ProgressBar.Template>
+            </ProgressBar>
+            <TextBlock Text="Mic level" TextAlignment="Center" FontSize="15" Margin="0,9,0,30"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Button Style="{StaticResource StartButton}" Command="{Binding StartCommand}" Background="#55E58D"
+                        AutomationProperties.Name="Start">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="M0,0 L13,8 0,16 Z" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBlock Text="Start"/>
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="2" Style="{StaticResource MicButton}" Command="{Binding StopCommand}"
+                        Background="#EC424C" AutomationProperties.Name="Stop">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Height="16" Width="16" RadiusX="2" RadiusY="2" Margin="0,0,12,0"
+                                   Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                        <TextBlock Text="Stop"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>Clarity.Speech</AssemblyName>
+    <RootNamespace>Clarity.Speech</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Clarity.Core\Clarity.Core.csproj" />
+    <ProjectReference Include="..\Clarity.Audio\Clarity.Audio.csproj" />
+  </ItemGroup>
+</Project>

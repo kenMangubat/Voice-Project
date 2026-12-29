@@ -1,0 +1,118 @@
+﻿<Window x:Class="Clarity.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Style="{StaticResource ClarityWindow}" WindowStartupLocation="CenterOwner"
+        Width="746" Height="670" MinWidth="378" MinHeight="320">
+    <Window.Resources>
+        <ResourceDictionary Source="SettingsStyles.xaml"/>
+    </Window.Resources>
+    <TabControl x:Name="Categories" TabStripPlacement="Left" SizeChanged="LayoutCategories">
+        <TabItem Header="Devices" Tag="&#xE720;">
+            <ScrollViewer Style="{StaticResource Page}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="Devices"/>
+                    <StackPanel IsEnabled="{Binding CanEditSettings}">
+                        <TextBlock Style="{StaticResource LabelText}" Text="Microphone"/>
+                        <TextBlock Style="{StaticResource Help}" Text="Choose the microphone you speak into."/>
+                        <ComboBox ItemsSource="{Binding InputDevices}" SelectedItem="{Binding SelectedInputDevice}"
+                                  AutomationProperties.Name="Microphone"/>
+                        <Border Style="{StaticResource Divider}"/>
+                        <TextBlock Style="{StaticResource LabelText}" Text="Virtual cable output"/>
+                        <TextBlock Style="{StaticResource Help}" Text="Choose CABLE Input to send your voice to other apps."/>
+                        <ComboBox ItemsSource="{Binding OutputDevices}" SelectedItem="{Binding SelectedOutputDevice}"
+                                  AutomationProperties.Name="Virtual cable output"/>
+                    </StackPanel>
+                    <Button Content="Refresh devices" Command="{Binding RefreshDevicesCommand}" HorizontalAlignment="Left" Margin="0,20"/>
+                    <Border Background="{StaticResource Panel}" Padding="14" CornerRadius="7">
+                        <StackPanel>
+                            <TextBlock Text="Using Google Meet" Style="{StaticResource LabelText}"/>
+                            <TextBlock Style="{StaticResource Help}" Text="In Meet’s audio settings, select Clarity Microphone or CABLE Output as your microphone. Turn off Meet’s noise cancellation."/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Voice" Tag="&#xE9D9;">
+            <ScrollViewer Style="{StaticResource Page}">
+                <StackPanel IsEnabled="{Binding CanEditSettings}">
+                    <TextBlock Style="{StaticResource Heading}" Text="Voice"/>
+                    <CheckBox Content="Noise removal" Tag="Reduces background sounds." IsChecked="{Binding DenoiseEnabled}"/>
+                    <Slider Minimum="6" Maximum="100" SmallChange="1" Value="{Binding DenoiseAttenuationLimitDb}"
+                            IsEnabled="{Binding DenoiseEnabled}" AutomationProperties.Name="Noise removal strength"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <CheckBox Content="Rumble filter" Tag="Reduces low hum and desk vibrations." IsChecked="{Binding HighPassEnabled}"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <CheckBox Content="Voice clarity" Tag="Makes words easier to understand." IsChecked="{Binding ClarityEqEnabled}"/>
+                    <Slider Minimum="0" Maximum="6" Value="{Binding PresenceBoostDb}" IsEnabled="{Binding ClarityEqEnabled}"
+                            AutomationProperties.Name="Voice clarity strength"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <CheckBox Content="Quiet voice boost" Tag="Helps others hear you when you speak softly." IsChecked="{Binding QuietLiftEnabled}"/>
+                    <Slider Minimum="0" Maximum="12" Value="{Binding QuietLiftMaxBoostDb}" IsEnabled="{Binding QuietLiftEnabled}"
+                            AutomationProperties.Name="Quiet voice boost strength"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <CheckBox Content="Loud voice protection" Tag="Prevents sudden jumps in volume." IsChecked="{Binding PeakLimiterEnabled}"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <TextBlock Style="{StaticResource LabelText}" Text="Output volume"/>
+                    <Slider Minimum="-6" Maximum="6" Value="{Binding OutputGainDb}" AutomationProperties.Name="Output volume"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <Button Command="{Binding ResetVoiceCommand}" HorizontalAlignment="Left" AutomationProperties.Name="Reset voice to defaults">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE777;" Margin="0,0,9,0"/>
+                            <TextBlock Text="Reset to defaults"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Testing and health" Tag="&#xE95E;">
+            <ScrollViewer Style="{StaticResource Page}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="Testing and health"/>
+                    <TextBlock Style="{StaticResource LabelText}" Text="Audio delay"/>
+                    <TextBlock Style="{StaticResource Help}" Text="This test briefly interrupts your mic. Run it outside a call."/>
+                    <Button Content="Run delay test" Command="{Binding MeasureLatencyCommand}" HorizontalAlignment="Left" Margin="0,12,0,8"/>
+                    <TextBlock Text="{Binding LatencySummaryText}" AutomationProperties.LiveSetting="Polite"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <TextBlock Text="Clean output" Style="{StaticResource LabelText}"/>
+                    <TextBlock Style="{StaticResource Help}" Text="The volume other apps receive."/>
+                    <ProgressBar Height="13" Value="{Binding OutputMeterPercent, Mode=OneWay}" Margin="0,12"
+                                 AutomationProperties.Name="Clean output" Foreground="#59F08A" Background="#394859" BorderThickness="0"/>
+                    <TextBlock Text="{Binding ProjectionZoneText, StringFormat='Voice level  ·  {0}'}" Foreground="{Binding ProjectionZoneBrush}"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <Expander Header="Technical statistics" Foreground="White" FontSize="15">
+                        <StackPanel Margin="0,12,0,0" TextElement.FontSize="14">
+                            <TextBlock Text="{Binding InputDbText, StringFormat='Mic input   {0}'}"/>
+                            <TextBlock Text="{Binding OutputDbText, StringFormat='Audio output   {0}'}"/>
+                            <TextBlock Text="{Binding LufsText, StringFormat='Loudness   {0}'}"/>
+                            <TextBlock Text="{Binding QuietLiftGainDb, StringFormat='Quiet voice boost   +{0:F1} dB'}"/>
+                            <TextBlock Text="{Binding LimiterReductionDb, StringFormat='Peak reduction   {0:F1} dB'}"/>
+                            <Border Style="{StaticResource Divider}"/>
+                            <TextBlock Text="{Binding DenoiseComputeText, StringFormat='Noise removal   {0}'}"/>
+                            <TextBlock Text="{Binding CountersText}" Margin="0,8"/>
+                            <TextBlock Text="{Binding LatencyDetailText}"/>
+                            <TextBlock Text="{Binding EngineDetailText}" Style="{StaticResource Help}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <TabItem Header="General" Tag="&#xE713;">
+            <ScrollViewer Style="{StaticResource Page}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Heading}" Text="General"/>
+                    <CheckBox Content="Keep audio running when the window closes" Tag="Keep using your mic during calls after closing Clarity."
+                              IsChecked="{Binding KeepAudioHostAliveOnClose}"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <CheckBox Content="Bypass voice processing" Tag="Send your original voice without filters."
+                              IsChecked="{Binding IsBypassed, Mode=OneWay}" Command="{Binding ToggleBypassCommand}"/>
+                    <TextBlock Style="{StaticResource LabelText}" Text="Keyboard shortcuts" Margin="0,20,0,0"/>
+                    <TextBlock Style="{StaticResource Help}" Text="{Binding HotkeyHintText}"/>
+                    <Border Style="{StaticResource Divider}"/>
+                    <Button Content="Exit Clarity completely" HorizontalAlignment="Left" Background="#742A35" BorderBrush="#CE5864"
+                            Command="{Binding StopAllAndExitCommand}" Margin="0,6"/>
+                    <TextBlock Style="{StaticResource Help}" Text="Stop the mic and close Clarity, even if background audio is on."/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>

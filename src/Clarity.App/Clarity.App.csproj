@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Clarity.ico</ApplicationIcon>
+    <AssemblyName>Clarity.App</AssemblyName>
+    <RootNamespace>Clarity.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Clarity.ico" />
+    <ProjectReference Include="..\Clarity.Core\Clarity.Core.csproj" />
+    <ProjectReference Include="..\Clarity.Audio\Clarity.Audio.csproj" />
+    <ProjectReference Include="..\Clarity.Speech\Clarity.Speech.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+</Project>
