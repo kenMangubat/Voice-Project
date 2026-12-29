@@ -1,7 +1,7 @@
-# Clarity — Progress & Chat Handoff
+﻿# Clarity — Progress & Chat Handoff
 
 **Last updated:** 2026-12-29  
-**Current Milestone:** **Week 1 Complete — Awaiting User Verification & Approval before starting Week 2**  
+**Current Milestone:** **Week 1 approved. Week 2 planning started. Awaiting download approval.**
 **Architecture Reference:** [ARCHITECTURE.md](ARCHITECTURE.md) (Approved v1.0)
 
 ---
@@ -9,7 +9,7 @@
 ## Completed Milestones
 
 ### Week 1 — Foundation + Clarity Microphone (VB-CABLE) + Clean Mode (DeepFilterNet3)
-- **Status:** Built, self-reviewed, automated tests passing (**14/14**), real end-to-end latency measured (**105.7–128.9 ms**), crash isolation & CPU/RAM verified. **Stopped at Week 1 Milestone Gate awaiting user test & Google Meet approval.**
+- **Status:** Built, self-reviewed, automated tests passing (**14/14**), real end-to-end latency measured (**105.7–128.9 ms**), crash isolation & CPU/RAM verified. **User approved moving to Week 2. Manual checks are recorded separately below.**
 - **What Was Built (All inside `D:\Antigravity\Voice Project`, except approved VB-CABLE driver):**
   - Portable `.NET 10.0.405` LTS SDK in `tools\dotnet\`, session isolation in `tools\env.ps1`, `nuget.config`, `.gitignore`, and portable launcher `tools\run-clarity.ps1`.
   - 6-project C# solution (`src\Clarity.sln`): `Clarity.Core`, `Clarity.Audio`, `Clarity.Speech`, `Clarity.AudioHost`, `Clarity.App`, `Clarity.Tests` (**0 warnings, 0 errors** in Release).
@@ -26,19 +26,20 @@
   - **Recommendation:** Keep `45 ms` as an aspirational stretch target (unreachable with stock VB-CABLE because VB-CABLE + WASAPI alone is `~80 ms`), and adopt **`≤ 150 ms`** as the realistic Clean Mode limit for factory VB-CABLE (within ITU-T G.114 interactive call transparency).
 - **Crash Isolation & Resources:** Force-killing `Clarity.App.exe` left `Clarity.AudioHost.exe` running cleanly at **`0.12%` total CPU** (`2.0%` of 1 core) and **`122.2 MB` Working Set RAM** (`55 MB` private).
 
-### Open Items / Pending User Checks Before Week 2
-1. **Windows Microphone Privacy:** Currently set to **`Deny`** (`HKCU\...\ConsentStore\microphone`), which blocked re-running the post-fix live hardware soak test (`0x80070005`). Once re-enabled by the user, re-run **Measure End-to-End Delay** inside Clarity and verify `0` buffer underruns on live mic input.
-2. **Rename VB-CABLE Endpoint:** Rename `CABLE Output (VB-Audio Virtual Cable)` → **`Clarity Microphone`** in Windows Sound Settings.
-3. **Real Google Meet Test:** Verify Clarity Microphone in Google Meet (quiet/shy, normal, and loud/emphatic voice + `Ctrl+Alt+B` bypass).
+### Week 1 follow-up and verification
 
----
+- The WPF redesign and blue waveform icon are included in Git commit `ede4da1`. Start and Stop, the input level, status and mic name are on the main screen. Devices, Voice, Testing and health, and General are in Settings.
+- Release tests passed 14/14 after the redesign. Debug and Release app builds succeeded after adding the icon. WPF rendering checks covered 100%, 125%, 150% and 200% scaling.
+- Windows subsequently reported microphone access allowed and listed "Clarity Microphone (VB-Audio Virtual Cable)". A short hardware check used Microphone (2.0 Camera) and CABLE Input. Both meters responded, the delay test measured 117.3 ms, and the sample showed zero overruns and underruns. The bypass command, voice reset and stop worked.
+- **Not verified** — the 30+ minute Google Meet call, including normal, quiet and loud speech, background noise, volume, perceived delay, uninterrupted audio and Ctrl+Alt+B while Meet has focus. No user results were reported.
+- **Not verified** — sustained post-fix hardware stability, audible continuity during a UI crash, manual UI sign-off, switching between physical monitors at different scales, and any other unreported user checks. Process survival and brief measurements alone cannot establish call quality.
 
-## Next Steps (Start ONLY After User Approves Week 1)
+## Week 2 — Training Studio
 
-### Week 2 — Training Studio & Multi-Range Voice Recording (Must-Have 3)
-1. **Before downloading anything for Week 2**, present the Week 2 Download Approval List (exact versions, sizes, licenses inside `D:\Antigravity\Voice Project`):
-   - `Microsoft.Data.Sqlite` (MIT)
-   - `org.k2fsa.sherpa.onnx` + `win-x64` runtime (Apache-2.0) + `3D-Speaker CAM++` / `WeSpeaker` speaker-embedding ONNX (Apache-2.0 / CC-BY-4.0) for DPAPI-encrypted enrolled-speaker verification
-   - `Silero VAD v6` ONNX (MIT) for smart silence/truncation QA
-2. Build SQLite database (`user-data\<profile>\clarity.db`), DPAPI speaker enrollment, English + **BisTaglish (English + Cebuano + Tagalog)** prompt library, Recording QA (SNR, clipping, truncation, enrolled-speaker check), Vocal-Range Analyzer (LUFS, F0 pitch, spectral tilt, syllable rate), and the Acoustic Coverage Readiness Grid UI in `Clarity.App`.
-3. Stop at end of Week 2 with automated tests, laptop speed measurements, and user recording session verification.
+**Planning only.** Wait for explicit approval of the dependency list before any download or installation. No Week 2 implementation or testing is claimed here.
+
+- Guide short sessions in English, Cebuano, Tagalog and mixed speech. Cover normal, quiet and loud delivery, including higher pitches. Offer editable prompts.
+- Check silence, background noise, clipping, incomplete speech and speaker match. Reject bad takes with a specific plain-language fix. Show playback, redo and delete controls.
+- Track accepted takes, voice range and missing coverage. Suggest the next prompt. Measure loudness, pitch, spectral tilt and speech rate.
+- Keep all takes encrypted under `user-data\<profile>\recordings\` inside the project. Use Windows user-bound DPAPI for protection, keep playback in memory and avoid plaintext audio temp files. Keep the local SQLite index and encrypted voiceprint inside the project and out of Git.
+- Run the Week 2 checks in ARCHITECTURE.md, including QA, accuracy, encryption, database integrity, recording management and time to analyze and save a ten-second take. Report actual measurements, failures and gaps. Stop for the user to test three short sessions before Week 3.

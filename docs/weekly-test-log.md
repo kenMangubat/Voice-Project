@@ -59,3 +59,9 @@ Measured across 6 real loopback runs (`CABLE Input` → VB-CABLE kernel driver �
 ### What Failed or Was Not Yet Tested (Honest Reporting)
 1. **Post-fix live hardware soak & loopback re-check blocked by Windows Microphone Privacy:** After the first soak test (`06:18 UTC`), Windows Microphone Privacy (`HKCU\...\ConsentStore\microphone`) returned **`Deny`**, causing WASAPI Capture (`0x80070005`) to fail on subsequent automated runs. The 48 kHz → 44.1 kHz zero-underrun fix is verified in automated unit tests, and VB-CABLE end-to-end latency was measured 6+ times before `Deny` activated, **but the post-fix live mic zero-underrun soak test has not yet been re-executed on live hardware**. Re-enabling Windows Microphone access lets you verify it immediately in your Week 1 test!
 2. **Manual user tests pending:** Renaming `CABLE Output` → **`Clarity Microphone`** in Windows Sound Settings, interactive UI visual check, `Ctrl+Alt+B` global hotkey test while Chrome/Meet has focus, and the **real Google Meet call test** (quiet/shy, normal, and loud/emphatic speech).
+
+### Week 1 follow-up after the UI redesign
+
+Windows later allowed microphone access and reported the renamed Clarity Microphone endpoint. A short live check registered both meters, 117.3 ms delay and zero buffer overruns or underruns in the sample. The bypass command, voice reset and Stop worked. All 14 automated tests passed after the redesign.
+
+**Not verified** — a sustained post-fix soak, audible continuity through a crash, manual UI and multi-monitor checks, global bypass with Meet focused, and the 30+ minute Google Meet call across all three voice levels. The user approved Week 1 without reporting those results.
