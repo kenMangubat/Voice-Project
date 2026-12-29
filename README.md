@@ -34,3 +34,16 @@ dotnet test "D:\Antigravity\Voice Project\src\Clarity.Tests\Clarity.Tests.csproj
 - [PROGRESS.md](PROGRESS.md) — Milestone progress, measured results & chat handoff
 - [docs/licenses.md](docs/licenses.md) — Verified licenses & SHA-256 register
 - [docs/weekly-test-log.md](docs/weekly-test-log.md) — Automated tests & real laptop measurements
+
+## Training Studio (Week 2)
+
+Open **Settings → Training Studio**. Select the physical mic in Devices. Studio uses it directly for each take, independently of Start, Stop and the call filters. If a meeting is active, mute yourself in the meeting first.
+
+1. Choose a language and voice. Read the suggested line or edit it. Use a clear normal voice for your first take. The oldest saved take provides the speaker reference.
+2. Press **Record**, pause half a second, read the line, pause again and choose **Stop and check**. Takes stop after 30 seconds. Leaving Studio during capture discards the unfinished take.
+3. A good take opens **Recordings**. Use headphones to listen. **Redo** keeps the old take until a replacement passes. **Delete** asks for confirmation. Deleting the last recording clears enrollment.
+4. Open **Progress** for remaining coverage. The table counts saved takes by the voice you chose. The bars use measured speech, including only takes with a signal-to-noise estimate of at least 20 dB. Choose **New session** to reset the session counter without removing saved takes.
+
+Audio, voiceprints and take details are encrypted with Windows DPAPI under your Windows account in `user-data\default\recordings\clarity.db`. A copy of this database alone may be unreadable on another computer or account. Playback uses memory. Do not put the database in Git.
+
+For a fresh checkout, restore the approved Week 2 assets with `powershell -NoProfile -ExecutionPolicy Bypass -File tools\prepare-studio.ps1`. Use `-Offline` to verify existing files only. With the Week 1 packages cached, run `dotnet restore src\Clarity.sln --source .cache/w2 -p:NuGetAudit=false` after activating the project environment. The synthetic voice integration test needs the two Windows desktop voices installed on the target laptop.

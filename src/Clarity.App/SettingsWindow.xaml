@@ -1,6 +1,7 @@
 ﻿<Window x:Class="Clarity.App.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Clarity.App"
         Title="Settings" Style="{StaticResource ClarityWindow}" WindowStartupLocation="CenterOwner"
         Width="746" Height="670" MinWidth="378" MinHeight="320">
     <Window.Resources>
@@ -113,6 +114,9 @@
                     <TextBlock Style="{StaticResource Help}" Text="Stop the mic and close Clarity, even if background audio is on."/>
                 </StackPanel>
             </ScrollViewer>
+        </TabItem>
+        <TabItem Header="Training Studio" Tag="&#xE7C8;">
+            <local:StudioView/>
         </TabItem>
     </TabControl>
 </Window>

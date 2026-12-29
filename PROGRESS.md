@@ -1,7 +1,7 @@
 ﻿# Clarity — Progress & Chat Handoff
 
 **Last updated:** 2026-12-29  
-**Current Milestone:** **Week 1 approved. Week 2 planning started. Awaiting download approval.**
+**Current Milestone:** **Week 2 Training Studio ready for user testing.**
 **Architecture Reference:** [ARCHITECTURE.md](ARCHITECTURE.md) (Approved v1.0)
 
 ---
@@ -36,10 +36,10 @@
 
 ## Week 2 — Training Studio
 
-**Planning only.** Wait for explicit approval of the dependency list before any download or installation. No Week 2 implementation or testing is claimed here.
+**Implemented and awaiting three user sessions.** The approved files are installed locally. The [license register](docs/licenses.md) records their hashes and the [test log](docs/weekly-test-log.md) records results and limitations. No Week 3 work has started.
 
-- Guide short sessions in English, Cebuano, Tagalog and mixed speech. Cover normal, quiet and loud delivery, including higher pitches. Offer editable prompts.
-- Check silence, background noise, clipping, incomplete speech and speaker match. Reject bad takes with a specific plain-language fix. Show playback, redo and delete controls.
-- Track accepted takes, voice range and missing coverage. Suggest the next prompt. Measure loudness, pitch, spectral tilt and speech rate.
-- Keep all takes encrypted under `user-data\<profile>\recordings\` inside the project. Use Windows user-bound DPAPI for protection, keep playback in memory and avoid plaintext audio temp files. Keep the local SQLite index and encrypted voiceprint inside the project and out of Git.
-- Run the Week 2 checks in ARCHITECTURE.md, including QA, accuracy, encryption, database integrity, recording management and time to analyze and save a ten-second take. Report actual measurements, failures and gaps. Stop for the user to test three short sessions before Week 3.
+- Open Settings → Training Studio. There are 32 editable prompts across English, Cebuano, Tagalog and mixed speech. The guide suggests underrepresented language and voice combinations. Sessions include normal, quiet and projected speech.
+- The Studio captures 48 kHz mono directly from the selected physical microphone. It leaves Week 1 processing unchanged. Silero VAD and CAM++ support quality checks and speaker matching. Estimates include pitch, integrated loudness, spectral balance and syllable rate. The checks cannot verify the spoken words.
+- Playback, transactional redo, deletion and progress are available. User-bound DPAPI protects audio, metadata and voiceprints before they reach SQLite. The database is `user-data\default\recordings\clarity.db`. Playback is in memory.
+- Release build clean. Two final runs passed 20/20 tests each. Six final warm ten-second benchmarks took 216.2–258.7 ms. Earlier slower results and one non-repeating DeepFilterNet timing warning are in the log.
+- **Not verified** — audible playback, accuracy on labelled real speech, speaker matching across the user's languages and delivery styles, sustained performance and all manual session results. See the [user test instructions](README.md#training-studio-week-2). Stop here for user verification.

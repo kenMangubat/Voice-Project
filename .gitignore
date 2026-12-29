@@ -12,6 +12,7 @@ datasets/public/
 
 # Portable SDKs, Python/uv toolchains, and installers kept inside project root
 tools/dotnet/
+tools/libs/
 tools/python/
 tools/uv-tools/
 tools/installers/

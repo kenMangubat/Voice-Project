@@ -5,6 +5,14 @@
     <RootNamespace>Clarity.Speech</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.8" />
+    <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" Version="2.1.11" />
+    <Reference Include="sherpa-onnx">
+      <HintPath>..\..\tools\libs\sherpa-onnx\1.12.14\sherpa-onnx.dll</HintPath>
+    </Reference>
+    <None Include="..\..\tools\libs\sherpa-onnx\1.12.14\onnxruntime.dll;..\..\tools\libs\sherpa-onnx\1.12.14\sherpa-onnx-c-api.dll"
+          Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\Clarity.Core\Clarity.Core.csproj" />
     <ProjectReference Include="..\Clarity.Audio\Clarity.Audio.csproj" />
   </ItemGroup>
